@@ -55,7 +55,7 @@ if [[ -n $pkgmgr ]] ; then
     # Keep only advisory lines ("id severity package"), not status or header messages
     seclist=$(security_advisories | grep -E '^[^[:space:]]+[[:space:]]+[^[:space:]]+[[:space:]]+[^[:space:]]+[[:space:]]*$' | grep -v '^No update')
     if [[ -z $seclist ]] ; then
-      result="1 \"YUM Updates\" updates=$updates|security_updates=0 $updates pending updates"
+      result="1 $CHECK updates=$updates|security_updates=0 $updates pending updates"
     else
       seccount=$(wc -l <<< "$seclist")
       result="2 $CHECK updates=$updates|security_updates=$seccount $updates pending updates ($seccount security)"
@@ -78,4 +78,3 @@ if [[ -n $pkgmgr ]] ; then
 fi
 
 exit 0
-
